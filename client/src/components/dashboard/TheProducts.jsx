@@ -5,7 +5,7 @@ import { AiOutlineUnorderedList } from 'react-icons/ai';
 import { useSelector } from 'react-redux';
 
 
-const TheDashboard = () => {
+const TheProducts = () => {
     const products = useSelector((state) => state.products.products);
 
     return (
@@ -20,7 +20,7 @@ const TheDashboard = () => {
             </div>
             <div className='bg-white mx-4 p-8 shadow-lg space-y-12'>
                 {products.map((product) => {
-                    return <ProductItem product={product} />
+                    return <ProductItem key={product.id} product={product} update={false} />
                 })}
                 
             </div>
@@ -29,4 +29,4 @@ const TheDashboard = () => {
 };
 
 
-export default TheDashboard;
+export default TheProducts;
